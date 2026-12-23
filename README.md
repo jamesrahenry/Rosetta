@@ -4,7 +4,7 @@ Mechanistic interpretability research on how transformer models encode concepts.
 
 *Named for the Rosetta Stone — the same inscription in multiple scripts. These papers ask whether transformer models of different architectures encode concepts in the same geometric language.*
 
-Four papers, three public repos.
+Three published preprints, a fourth line under revision, and three public repos.
 
 ---
 
@@ -13,21 +13,21 @@ Four papers, three public repos.
 | Repo | Purpose |
 |---|---|
 | [rosetta_tools](https://github.com/jamesrahenry/Rosetta_Tools) | Python library — activation extraction, CAZ metrics, Procrustes alignment, ablation, GEM construction. Install: `pip install rosetta_tools` (PyPI) or `pip install "rosetta_tools[extract,quantize]"` for GPU work |
-| [rosetta_analysis](https://github.com/jamesrahenry/Rosetta_Analysis) | Analysis scripts — all figures and tables in Papers 1–4, mapped in `PAPER_MAP.md` |
-| [Rosetta_Concept_Pairs](https://github.com/jamesrahenry/Rosetta_Concept_Pairs) | Dataset — 18 concepts, 38,854 contrastive text pairs, Apache 2.0 |
+| [rosetta_analysis](https://github.com/jamesrahenry/Rosetta_Analysis) | Analysis scripts — figures and tables for the papers; reproduce scripts in `scripts/` |
+| [Rosetta_Concept_Pairs](https://github.com/jamesrahenry/Rosetta_Concept_Pairs) | Dataset — 18 concepts, 42,616 contrastive records, Apache 2.0; read its `KNOWN_DEFICIENCIES.md` |
 
 ---
 
 ## Papers
 
-| | Title | Description |
-|---|---|---|
-| 1 | [The Concept Allocation Zone: Tracking How Concepts Form Across Transformer Depth](https://arxiv.org/abs/PLACEHOLDER) | Identifies layer regions where concept separation, coherence, and velocity peak — consistently across 26 models and 7 concepts |
-| 2 | [Geometric Evolution Maps: Extracting Stable Concept Probes from Transformer Residual Streams](https://arxiv.org/abs/PLACEHOLDER) | GEM nodes outperform single-layer peaks as probe extraction sites; 56.6% strict handoff wins across 17 concepts × 16 models |
-| 3 | [Concept Encoding Strategies Across 28 Transformers: A Concept Allocation Zone Evaluation](https://arxiv.org/abs/PLACEHOLDER) | Validates that CAZ/GEM constructs are causally active and predictive across 28 base models — 3.60× ablation enrichment at CAZ peaks (direction-specific), GEM handoff outperforms peak ablation, and a moderate cross-architecture concept-ordering tendency (median τ = 0.404) |
-| 4 | [Concept-Selective Convergence: Cross-Architecture Evidence for the Platonic Representation Hypothesis via Zero-PCA Procrustes Alignment](https://arxiv.org/abs/PLACEHOLDER) | Depth-stratified PRH test: Δ=+0.134, 98/98 positive, p=1.2×10⁻³⁰ across 7 concepts and multiple architecture families |
+| | Title | Where | Summary |
+|---|---|---|---|
+| 1 | The Concept Allocation Zone: Tracking How Concepts Form Across Transformer Depth | [arXiv:2605.24856](https://arxiv.org/abs/2605.24856) (v2) | A framework and detector for where concepts become separable across depth. Separation curves are frequently multimodal. None of the seven pre-registered predictions is confirmed. |
+| 2 | Geometric Evolution Maps: Extracting Stable Concept Probes from Transformer Residual Streams | [arXiv:2605.25848](https://arxiv.org/abs/2605.25848) (v2) | The probe direction rotates during assembly. Probing after it settles is more precise, an advantage a depth-matched control attributes to later layers rather than the handoff boundary itself. |
+| 3 | Concept Encoding Strategies Across 28 Transformers: A Concept Allocation Zone and Geometric Evolution Map Evaluation | [Zenodo 10.5281/zenodo.22016917](https://doi.org/10.5281/zenodo.22016917) | The detected structures are geometrically causal under ablation and patching. None of the seven pre-registered predictions is confirmed outright. |
+| 4 | Cross-architecture convergence (Platonic Representation Hypothesis) | Not published; under revision | Earlier convergence claims from this line should not be cited. It is being rebuilt on new data with stricter controls. |
 
-Papers 1–4 are a coordinated series. Paper 1 cites 2–4 as companions; all were developed concurrently and release together.
+Version 2 of Paper 1 withdraws several version 1 claims; see its "Changes from Version 1" section.
 
 ---
 
@@ -49,7 +49,7 @@ Pre-computed results are in the [Rosetta Activations](https://huggingface.co/dat
 
 ## Reproducing results
 
-Each paper has a dedicated reproduce script in [rosetta_analysis](https://github.com/jamesrahenry/Rosetta_Analysis). See `PAPER_MAP.md` in that repo for the exact script → figure mapping.
+Reproduce scripts are in `scripts/` in [rosetta_analysis](https://github.com/jamesrahenry/Rosetta_Analysis).
 
 ```bash
 git clone https://github.com/jamesrahenry/Rosetta_Analysis.git
@@ -64,24 +64,18 @@ The reproduce scripts use `uv sync` to install all dependencies automatically (i
 | 1 — CAZ Framework | `bash scripts/reproduce_p1.sh` |
 | 2 — GEM | `bash scripts/reproduce_p2.sh` |
 | 3 — CAZ Validation | `bash scripts/reproduce_p3.sh` |
-| 4 — PRH Convergence | `bash scripts/reproduce_p4.sh` |
+| 4 — historical, unpublished | `bash scripts/reproduce_p4.sh` |
 
 All scripts read from `~/rosetta_data/` and write figures to `~/rosetta_data/results/`. Pre-extracted activations can be restored from Hugging Face — see `rosetta_analysis/README.md`.
 
 ## Citation & archival DOIs
 
-Each artifact has (or will have, at publication) a version-pinned Zenodo DOI for citation. The GitHub/HF links above are the working locations; the DOIs below are the archival citation targets.
-
-| Artifact | Archival DOI | Status |
-|---|---|---|
-| rosetta_tools (library) | [10.5281/zenodo.20361433](https://doi.org/10.5281/zenodo.20361433) | ✅ v1.3.1 |
-| Rosetta_Concept_Pairs (corpus) | [10.5281/zenodo.20059650](https://doi.org/10.5281/zenodo.20059650) | ✅ |
-| rosetta_analysis (analysis code) | — | ⏳ to be minted at publication (papers cite specific analysis scripts) |
-| Rosetta-Activations (HF dataset) | — | ⏳ HF-minted DOI to be added at publication (currently cited by dataset URL) |
-
-Version bumps and the two pending DOIs are assigned at publication time.
-
----
+| Artifact | Archival DOI |
+|---|---|
+| rosetta_tools v1.3.1 (library, as cited by the papers) | [10.5281/zenodo.20361433](https://doi.org/10.5281/zenodo.20361433) |
+| Rosetta_Concept_Pairs (corpus) | [10.5281/zenodo.20059650](https://doi.org/10.5281/zenodo.20059650) |
+| Rosetta_Analysis v1.1.0 (analysis code) | [10.5281/zenodo.21583139](https://doi.org/10.5281/zenodo.21583139) |
+| Rosetta-Activations (HF dataset) | [10.57967/hf/9725](https://doi.org/10.57967/hf/9725) |
 
 ---
 
